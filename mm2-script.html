@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#090611">
+<title>MM2 SCRIPT</title>
+<style>
+:root{--purple:#9b5cff;--violet:#6f35d2;--ink:#090611;--panel:rgba(19,13,31,.88);--muted:#a99bbd}
+*{box-sizing:border-box}
+html{min-height:100%;background:var(--ink)}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:26px 16px;overflow-x:hidden;color:#f7f1ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;background:radial-gradient(ellipse at 50% -15%,#482176 0%,transparent 48%),radial-gradient(ellipse at 100% 100%,#24113c 0%,transparent 42%),#090611}
+.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;width:240px;height:240px;border-radius:50%;filter:blur(80px);opacity:.18;background:#a14fff;animation:drift 12s ease-in-out infinite alternate}
+.orb.one{top:12%;left:-100px}.orb.two{right:-110px;bottom:8%;background:#6032dc;animation-delay:-5s}
+@keyframes drift{from{transform:translate3d(0,-15px,0) scale(.9)}to{transform:translate3d(35px,25px,0) scale(1.18)}}
+.wrap{position:relative;width:min(100%,520px);animation:enter .75s cubic-bezier(.2,.8,.2,1) both}
+@keyframes enter{from{opacity:0;transform:translateY(22px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+.card{position:relative;padding:clamp(24px,6vw,38px);border:1px solid rgba(190,145,255,.24);border-radius:25px;background:linear-gradient(145deg,rgba(29,19,45,.94),rgba(13,10,21,.96));box-shadow:0 28px 90px rgba(0,0,0,.55),inset 0 1px rgba(255,255,255,.07);overflow:hidden}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#c39aff,transparent);opacity:.8}
+.topline{display:flex;align-items:center;justify-content:center;gap:9px;color:#c8a9ff;font-size:11px;font-weight:800;letter-spacing:.25em;text-transform:uppercase}
+.dot{width:7px;height:7px;border-radius:50%;background:#b987ff;box-shadow:0 0 12px #a66aff;animation:pulse 1.8s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.35;box-shadow:0 0 3px #a66aff}}
+h1{margin:17px 0 7px;text-align:center;font-size:clamp(34px,9vw,48px);line-height:1;font-weight:900;letter-spacing:-.055em}
+h1 span{color:#bd91ff;text-shadow:0 0 30px rgba(164,99,255,.3)}
+.sub{margin:0 0 27px;text-align:center;color:var(--muted);font-size:14px}
+.label{display:flex;justify-content:space-between;align-items:center;margin:0 0 9px;color:#cfc2df;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.codebox{position:relative;padding:17px 15px;border:1px solid rgba(174,125,255,.2);border-radius:14px;background:rgba(5,4,10,.75);box-shadow:inset 0 0 24px rgba(0,0,0,.25)}
+pre{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;color:#e4d3ff;font:12px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace}
+.codebox:after{content:"";position:absolute;inset:0;border-radius:14px;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(174,125,255,.045),transparent 70%)}
+button{position:relative;width:100%;margin-top:17px;padding:16px 18px;border:1px solid rgba(255,255,255,.16);border-radius:13px;background:linear-gradient(100deg,#7136c9,#9b52e8 55%,#7136c9);background-size:200% 100%;color:white;font-size:13px;font-weight:900;letter-spacing:.16em;cursor:pointer;box-shadow:0 10px 30px rgba(119,55,205,.28);transition:transform .2s,box-shadow .2s,background-position .5s}
+button:hover{transform:translateY(-2px);background-position:100% 0;box-shadow:0 14px 36px rgba(145,75,230,.4)}
+button:active{transform:translateY(0) scale(.99)}
+button:focus-visible{outline:2px solid #d7baff;outline-offset:4px}
+#status{height:19px;margin:11px 0 0;text-align:center;color:#c8a7ff;font-size:12px}
+.footer{margin:19px 0 0;text-align:center;color:#796d8a;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"><div class="orb one"></div><div class="orb two"></div></div>
+<main class="wrap">
+<section class="card">
+  <div class="topline"><span class="dot"></span> MURDER MYSTERY 2 <span class="dot"></span></div>
+  <h1>MM2 <span>SCRIPT</span></h1>
+  <p class="sub">Copie o código abaixo com um toque.</p>
+  <div class="label"><span>Script</span><span>Lua</span></div>
+  <div class="codebox"><pre id="script">loadstring(game:HttpGet("https://star-scripts.com/api/run/fS1SERUf3m1XvItiO8w6MWtlfsv0_Uzp"))()</pre></div>
+  <button id="copy" type="button">COPIAR SCRIPT</button>
+  <p id="status" aria-live="polite"></p>
+  <p class="footer">MM2 • SCRIPT</p>
+</section>
+</main>
+<script>
+const code = 'loadstring(game:HttpGet("https://star-scripts.com/api/run/fS1SERUf3m1XvItiO8w6MWtlfsv0_Uzp"))()';
+const button = document.getElementById('copy');
+const status = document.getElementById('status');
+button.addEventListener('click', async () => {
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(code);
+    } else {
+      const field = document.createElement('textarea');
+      field.value = code;
+      field.setAttribute('readonly', '');
+      field.style.position = 'fixed';
+      field.style.opacity = '0';
+      document.body.appendChild(field);
+      field.select();
+      const ok = document.execCommand('copy');
+      field.remove();
+      if (!ok) throw new Error('copy failed');
+    }
+    button.textContent = 'COPIADO!';
+    status.textContent = 'Código copiado para a área de transferência.';
+    window.setTimeout(() => { button.textContent = 'COPIAR SCRIPT'; }, 1800);
+  } catch {
+    status.textContent = 'Não foi possível copiar automaticamente. Selecione e copie o código.';
+  }
+});
+</script>
+</body>
+</html>
